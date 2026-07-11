@@ -1,0 +1,98 @@
+import type { WorkItemImpactAssessment } from '../types'
+
+// Pre-existing assessments, keyed by backlogItemId, shown until the user
+// re-runs the guard from the Work Item Guard panel.
+export const GUARD_ASSESSMENTS: Record<string, WorkItemImpactAssessment> = {
+  'bi-atlas-214': {
+    artifactType: 'WorkItemImpactAssessment',
+    artifactVersion: 'v1',
+    workItemId: 'bi-atlas-214',
+    classificationMode: 'manual',
+    decision: {
+      value: 'requires_prd_refinement',
+      workflowAction: 'block_progression',
+      nextAgent: 'requirements-agent',
+      canProceed: false,
+    },
+    impactFlags: {
+      scopeImpact: false,
+      requirementsImpact: true,
+      architectureImpact: false,
+      securityImpact: false,
+      platformImpact: false,
+      dataImpact: false,
+      integrationImpact: false,
+      releaseImpact: false,
+    },
+    inheritedArtifacts: ['art-atlas-prd-3'],
+    findings: {
+      blocking: ['Suspension edge case (day-14 auto-suspend) is not covered by the PRD.'],
+      conditional: [],
+      advisory: ['Consider linking mem-atlas-dunning once reviewed — it describes a manual override precedent.'],
+    },
+    tasksToCreate: ['Add day-14 auto-suspend acceptance criteria to Atlas Billing PRD v4'],
+    createdAt: '2026-07-10T08:10:00Z',
+    assessedBy: 'operator:riaz',
+  },
+  'bi-nova-041': {
+    artifactType: 'WorkItemImpactAssessment',
+    artifactVersion: 'v1',
+    workItemId: 'bi-nova-041',
+    classificationMode: 'ai_assisted',
+    decision: {
+      value: 'escalate_to_human',
+      workflowAction: 'escalate',
+      nextAgent: undefined,
+      canProceed: false,
+    },
+    impactFlags: {
+      scopeImpact: true,
+      requirementsImpact: false,
+      architectureImpact: true,
+      securityImpact: false,
+      platformImpact: true,
+      dataImpact: true,
+      integrationImpact: false,
+      releaseImpact: false,
+    },
+    inheritedArtifacts: ['art-nova-adr-1'],
+    findings: {
+      blocking: [
+        'Parent architecture artifact (art-nova-adr-1) is stale — produced before the cutover window was defined.',
+        'No rollback plan exists for a failed cutover from polling to streaming ingest.',
+      ],
+      conditional: ['Platform must confirm streaming infra capacity before cutover is scheduled.'],
+      advisory: [],
+    },
+    tasksToCreate: ['Draft rollback runbook for ingest cutover', 'Refresh art-nova-adr-1 against current cutover plan'],
+    createdAt: '2026-07-10T07:55:00Z',
+    assessedBy: 'ai:guard-classifier',
+  },
+  'bi-falcon-101': {
+    artifactType: 'WorkItemImpactAssessment',
+    artifactVersion: 'v1',
+    workItemId: 'bi-falcon-101',
+    classificationMode: 'manual',
+    decision: {
+      value: 'inherit_parent_governance',
+      workflowAction: 'proceed',
+      nextAgent: undefined,
+      canProceed: true,
+    },
+    impactFlags: {
+      scopeImpact: false,
+      requirementsImpact: false,
+      architectureImpact: false,
+      securityImpact: false,
+      platformImpact: false,
+      dataImpact: false,
+      integrationImpact: false,
+      releaseImpact: false,
+    },
+    inheritedArtifacts: ['art-falcon-prd-2'],
+    findings: { blocking: [], conditional: [], advisory: [] },
+    tasksToCreate: [],
+    createdAt: '2026-07-09T16:35:00Z',
+    assessedBy: 'operator:riaz',
+  },
+}

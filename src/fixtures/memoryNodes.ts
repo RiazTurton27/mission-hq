@@ -1,0 +1,61 @@
+import type { MemoryNode } from '../types'
+
+export const MEMORY_NODES: MemoryNode[] = [
+  {
+    id: 'mem-atlas-proration',
+    title: 'Proration rounds in the customer\'s favor',
+    body: 'Prior incident: rounding proration down against the customer caused a support spike. Always round remaining-day credit up to the nearest cent.',
+    source: 'transcript',
+    confidence: 0.88,
+    reviewStatus: 'promoted',
+    linkedArtifactIds: ['art-atlas-prd-3'],
+    linkedBacklogItemIds: ['bi-atlas-220'],
+    createdAt: '2026-06-12T09:00:00Z',
+  },
+  {
+    id: 'mem-atlas-currency',
+    title: 'Currency stored as minor units, never floats',
+    body: 'Ledger stores every monetary amount as an integer in minor units (cents). Any code path introducing a float amount is a defect, not a style choice.',
+    source: 'artifact',
+    confidence: 0.95,
+    reviewStatus: 'promoted',
+    linkedArtifactIds: ['art-atlas-adr-2'],
+    linkedBacklogItemIds: ['bi-atlas-207'],
+    createdAt: '2026-07-02T10:00:00Z',
+  },
+  {
+    id: 'mem-nova-backfill-risk',
+    title: 'Legacy sensor IDs collide across fleets',
+    body: 'Sensor IDs were only unique within a single fleet in the legacy system. Any backfill or migration must namespace by fleet_id or it will silently overwrite readings.',
+    source: 'manual',
+    confidence: 0.72,
+    reviewStatus: 'reviewed',
+    linkedArtifactIds: ['art-nova-adr-1'],
+    linkedBacklogItemIds: ['bi-nova-050', 'bi-nova-041', 'bi-nova-070'],
+    createdAt: '2026-06-18T14:00:00Z',
+  },
+  {
+    id: 'mem-falcon-biometric',
+    title: 'FaceID denial should fall back, not dead-end',
+    body: 'Draft note from a review transcript: when biometric auth is denied twice, fall back to device passcode rather than locking the payment method entirely.',
+    source: 'transcript',
+    confidence: 0.54,
+    reviewStatus: 'draft',
+    linkedArtifactIds: [],
+    linkedBacklogItemIds: ['bi-falcon-101'],
+    createdAt: '2026-07-09T17:00:00Z',
+  },
+  {
+    id: 'mem-atlas-dunning',
+    title: 'Dunning suspensions need a manual override path',
+    body: 'Support has historically needed to manually pause the day-14 auto-suspend for enterprise accounts mid-negotiation. Draft note, not yet reviewed for this cycle.',
+    source: 'manual',
+    confidence: 0.4,
+    reviewStatus: 'draft',
+    linkedArtifactIds: ['art-atlas-prd-3'],
+    linkedBacklogItemIds: ['bi-atlas-214'],
+    createdAt: '2026-07-10T08:20:00Z',
+  },
+]
+
+export const MEMORY_NODE_BY_ID = Object.fromEntries(MEMORY_NODES.map((m) => [m.id, m]))
