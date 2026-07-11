@@ -1,5 +1,7 @@
 # Mission HQ
 
+**Live preview: [riazturton27.github.io/mission-hq](https://riazturton27.github.io/mission-hq/)**
+
 Mission HQ is the human command layer for CES (ChopMan Engineering System) — a "dispatch tower" for managing portfolio backlog, project backlog, a Kanban story-execution board, AI agent allocation, terminal supervision, and a persistent semantic memory system.
 
 This is a **front-end-only UI mockup**: realistic mock data, no real backend or API calls. Every state-changing action (move a card, allocate an agent, override a gate) routes through a single simulated command round-trip (`dispatchCommand`) that resolves to allowed or blocked-with-reason — never a silent local mutation — so the shape is ready to swap in a real API later.
